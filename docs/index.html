@@ -1,0 +1,99 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bokosuka Wars - commented disassembly</title>
+<style>
+:root{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;--linea:#23262e;
+  --rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+@media (prefers-color-scheme:light){:root{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;
+  --panel:#f7f6f2;--linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}}
+:root[data-theme="dark"]{--tinta:#cfd0d4;--suave:#83868f;--fondo:#000;--panel:#0c0e13;
+  --linea:#23262e;--rojo:#ff897d;--cyan:#65dbef;--verde:#3eb849;--oro:#ded087}
+:root[data-theme="light"]{--tinta:#191a1e;--suave:#5a5d66;--fondo:#e9e7e1;--panel:#f7f6f2;
+  --linea:#d0cdc5;--rojo:#b23f34;--cyan:#1c6b7c;--verde:#2b7734;--oro:#8a7420}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);padding:0 1.25rem 6rem;
+  font:15px/1.7 ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.w{max-width:1120px;margin:0 auto}
+.n{max-width:68ch}
+h1,h2,h3,h4{font-weight:400;text-wrap:balance}
+a{color:var(--cyan)}
+img{image-rendering:pixelated;max-width:100%;height:auto;display:block}
+header.top{display:flex;flex-direction:column;align-items:center;gap:1.5rem;
+  padding:4rem 0 2rem;text-align:center}
+header.top img{width:min(100%,642px)}
+.claim{max-width:60ch;color:var(--suave);font-size:1.05rem}
+.claim b{color:var(--tinta);font-weight:400}
+.ficha{display:flex;flex-wrap:wrap;justify-content:center;gap:0 1.5rem;width:100%;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--suave);
+  border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:.85rem 0}
+.ficha b{color:var(--rojo);font-weight:400}
+nav{display:flex;flex-wrap:wrap;gap:1.25rem;justify-content:center;padding:1.25rem 0;
+  font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+nav a{color:var(--suave);text-decoration:none;border-bottom:1px solid transparent}
+nav a:hover,nav a:focus{color:var(--tinta);border-bottom-color:var(--rojo)}
+nav.docs{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);
+  margin-bottom:1rem}
+section{margin-top:4.5rem;scroll-margin-top:1rem}
+section>h2{font-size:1rem;letter-spacing:.1em;text-transform:uppercase;
+  border-left:3px solid var(--rojo);padding-left:.9rem;margin:0 0 1.5rem}
+.cifras{display:grid;gap:1px;background:var(--linea);border:1px solid var(--linea);
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.cifra{background:var(--panel);padding:1.1rem}
+.cifra b{display:block;font-size:1.7rem;color:var(--oro);font-weight:400;
+  font-variant-numeric:tabular-nums;line-height:1.2}
+.cifra span{font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--suave)}
+.hall{border-top:1px solid var(--linea);padding-top:1.75rem;margin-top:2.5rem}
+.hall:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.hall h3{margin:0 0 .75rem;font-size:1.15rem;color:var(--rojo)}
+.hall h4{color:var(--oro);margin:1.5rem 0 .5rem;font-size:.95rem}
+.hall p{margin:0 0 1rem}
+pre.asm{background:var(--panel);border-left:2px solid var(--verde);margin:1.25rem 0;
+  padding:1rem 1.1rem;overflow-x:auto;font-size:13px;line-height:1.6;color:var(--tinta)}
+.par{display:grid;gap:1.25rem;grid-template-columns:1fr}
+@media(min-width:820px){.par{grid-template-columns:1fr 1fr}}
+.par figure{margin:0}
+table{border-collapse:collapse;width:100%;margin:1.25rem 0;font-size:13px;display:block;
+  overflow-x:auto}
+th,td{text-align:left;padding:.5rem .75rem;border-bottom:1px solid var(--linea)}
+th{color:var(--suave);font-weight:400;font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+td.num{font-variant-numeric:tabular-nums;color:var(--oro)}
+.nivel{margin-top:2rem}
+.nivel h3{margin:0 0 .9rem;font-size:.95rem;letter-spacing:.06em;text-transform:uppercase}
+.nivel em{color:var(--cyan);font-style:normal}
+.sep{color:var(--suave);margin:0 .6rem}
+.rejilla{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.rejilla figure{margin:0;background:var(--panel);box-shadow:0 0 0 1px var(--linea)}
+.rejilla figcaption{display:flex;justify-content:space-between;padding:.45rem .65rem;
+  font-size:11px;color:var(--suave);border-top:1px solid var(--linea)}
+.dir{font-variant-numeric:tabular-nums;color:var(--verde)}
+footer{margin-top:5rem;padding-top:1.5rem;border-top:1px solid var(--linea);
+  color:var(--suave);font-size:12px}
+
+/* Aviso de trabajo en curso: tiene que verse antes que las cifras, porque un
+   100% mal leido hace mas dano que no ponerlo. */
+.aviso{background:#3a2a10;border-left:3px solid var(--oro);margin:1.5rem auto;
+  padding:1rem 1.2rem;max-width:900px;border-radius:4px}
+.aviso p{margin:0;color:var(--tinta);font-size:15px;line-height:1.65}
+.galeria{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:1.5rem;margin:1.5rem 0}
+.galeria figure{margin:0}
+.galeria img{width:100%;height:auto;image-rendering:pixelated;
+  border:1px solid var(--linea);border-radius:3px}
+.galeria figcaption{color:var(--suave);font-size:13px;margin-top:.5rem}
+td audio{min-width:270px}
+audio{display:block;width:100%;max-width:640px;margin:.75rem 0 1.5rem}
+</style>
+<header class="top">
+  <img src="data:image/png;base64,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" alt="Bokosuka Wars">
+  <p class="claim">A king and <b>50 men</b> cross <b>600 columns of map</b> against 180 enemies. Fights are settled by a random number, and <b>the king can win the war on his own</b>.</p>
+  <p class="ficha"><b>ASCII, 1984</b> - by <b>K. Sumii</b> - <b>16 KB</b> - <b>MSX</b> - Dump <b>e5171c36...</b></p>
+</header>
+<p class="ficha" style="border:1px solid var(--oro);padding:.8em 1em;margin:1.5em 0">
+<b>There are no screenshots from another emulator here.</b> Every picture comes from <b>reading the ROM</b> or <b>running it</b> on an emulator of ours.</p>
+<nav><a href="THE-GAME.html">The game</a><a href="THE-MAP.html">The map</a><a href="THE-SOUND.html">The sound</a><span style="opacity:.35">|</span><a href="SECRETS.html">Secrets</a><span style="opacity:.35">|</span><a href="UNDER-THE-HOOD.html">Under the hood</a><a href="es/" style="margin-left:auto;color:var(--oro)">En castellano</a></nav>
+<section id="numbers">
+  <h2>The cartridge in numbers</h2>
+  <div class="cifras"><div class="cifra"><b>100%</b><span>of the binary explained</span></div><div class="cifra"><b>246</b><span>routines and labels</span></div><div class="cifra"><b>44.1%</b><span>of the listing commented</span></div><div class="cifra"><b>5,085</b><span>bytes of code</span></div><div class="cifra"><b>11,299</b><span>bytes of data</span></div><div class="cifra"><b>0</b><span>bytes unidentified</span></div></div>
+</section>
+<section id="pages"><h2>What is inside</h2><div class="hall"><h3>The game</h3><ul><li><a href="THE-GAME.html">The game</a>: how you fight, and who is who.</li><li><a href="THE-MAP.html">The map</a>: 600 columns, prisons and the castle.</li><li><a href="THE-SOUND.html">The sound</a>: ten tunes and noises, in MP3.</li></ul></div><div class="hall"><h3>Curiosities</h3><ul><li><a href="SECRETS.html">Secrets</a>: the king wins alone.</li></ul></div><div class="hall"><h3>Under the hood</h3><ul><li><a href="UNDER-THE-HOOD.html">Under the hood</a>: how it is made.</li></ul></div></section>
+<footer><p>This is documentation and preservation work: the code and artwork still belong to their authors and to ASCII, and the cartridge image is not distributed.</p></footer>

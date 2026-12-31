@@ -1,0 +1,4 @@
+# Puntos de entrada que el trazado NO puede deducir solo.
+0x8012   # INIT
+0x90c0   # la interrupcion: 9000h pone un CALL aqui en H.TIMI
+0x83e4   # rutina sin uso: pinta HL espacios. Nadie la llama

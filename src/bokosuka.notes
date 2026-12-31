@@ -1,0 +1,1304 @@
+# Notas de Bokosuka Wars. L nombre, C comentario, B cabecera, D datos, F anchura
+D 0x8000 0x8012 cabecera "AB" y la direccion de INIT, 0x8012
+D 0x825D 0x8275 colores_de_los_sprites El color de cada uno de los 24 sprites
+D 0x8324 0x83E4 rotulo_del_titulo Seis filas de 32 caracteres: el rotulo BOKOSUKA WARS
+D 0x8408 0x842F texto_del_titulo "by K.Sumii" y "1984 (C) ASCII Corp."
+D 0x86CD 0x86D0 colores_del_rey_al_ganar Los tres colores del rey sentado: blanco, azul y rojo
+D 0x87A4 0x87A7 colores_de_ogereth_al_perder Los tres colores del dibujo del final malo
+D 0x87A7 0x87C9 musica_de_salida La de empezar la partida: ocho notas a dos voces
+D 0x87E2 0x8800 relleno_1 FFh y 00h alternados
+D 0x8FBD 0x8FC8 ruido_de_abrir Al romper una reja o abrir un paso
+D 0x8FC8 0x8FD3 ruido_de_pelear En cada paso de un combate
+D 0x8FD3 0x8FDC ruido_de_caer Al consumirse el que pisa una calavera
+D 0x8FDC 0x8FEB ruido_sin_uso_1 Un ruido con envolvente que nadie toca
+D 0x8FEB 0x8FFA ruido_sin_uso_2 Un tono grave con envolvente que nadie toca
+D 0x8FFA 0x9000 relleno_2 FFh y 00h alternados
+D 0x912E 0x9230 musica_de_la_partida Notas a dos voces, de cuatro bytes; acaba en FFh FFh
+D 0x9230 0x9292 musica_del_titulo Notas a dos voces
+D 0x9292 0x9334 musica_de_ganar Notas a dos voces
+D 0x9334 0x93B6 musica_de_perder Notas a dos voces
+D 0x9781 0x97A9 rombo_de_abajo Cinco filas de ocho casillas: un cerro de la mitad de abajo
+D 0x97A9 0x97D1 rombo_de_arriba Cinco filas de ocho casillas: un cerro de la mitad de arriba
+D 0x9800 0x9A30 pasillos_del_castillo Las casillas que se vacian en el castillo, por columna y fila; acaba en FFh FFh
+D 0x9A5D 0x9A79 carcel Cuatro filas de siete casillas: ladrillo, y rejas en los lados
+D 0x9A9B 0x9C67 donde_empiezan_columnas La columna en que empieza cada uno de los 230
+D 0x9C67 0x9D4D donde_empiezan_filas La fila en que empieza cada uno
+D 0x9D4D 0x9E33 clases La clase de cada uno: en los 50 nuestros, de 0 a 2; en los 180 enemigos, de 0 a 7
+D 0x9E33 0x9E38 fuerzas_nuestras La fuerza con que empieza cada clase nuestra
+D 0x9E38 0x9E40 fuerzas_enemigas La fuerza de cada clase enemiga, a la que se suma la vuelta
+D 0x9E40 0xA000 resto_de_los_colores Copia de los ultimos 448 bytes de los colores (0xBE40): nadie la lee
+D 0xA000 0xA600 dibujos_de_los_sprites 48 sprites de 16x16
+D 0xA600 0xA9C0 dibujos_del_titulo Los 120 caracteres del rotulo
+D 0xA9C0 0xAD80 colores_del_titulo Los colores de los 120 caracteres
+D 0xAD80 0xAFF0 relleno_3 00h y FFh alternados
+D 0xAFF0 0xB000 firma "ASCII-MSX" y siete bytes que nadie lee
+D 0xB000 0xB800 dibujos_de_los_caracteres 256 caracteres: cada casilla del mapa son cuatro seguidos
+D 0xB800 0xC000 colores_de_los_caracteres Los colores de los 256 caracteres
+B 0x8012 ===== EL ARRANQUE Y EL TITULO =====
+L 0x8012 inicio
+L 0x8015 pantalla_de_juego apaga la pantalla, carga musica, caracteres y sprites
+C 0x8015 apaga la pantalla
+C 0x801B pone la musica en la interrupcion, callada
+C 0x801E carga los 256 caracteres y sus colores, en los tres tercios
+L 0x8025 mira_el_boton busca quien pulsa: el teclado, el primer mando, o nadie
+C 0x8025 el teclado
+C 0x8031 el primer mando
+C 0x803D nadie
+L 0x803F guarda_quien_pulsa
+C 0x8040 con que se juega: 0, teclado; 1 y 2, los mandos; 3, nadie
+L 0x8044 empieza
+C 0x8047 la vuelta, de 0 a 4
+L 0x804A titulo
+C 0x8050 pone la musica en la interrupcion, callada
+C 0x8053 pone la musica del titulo, una vez
+C 0x8056 cincuenta miradas antes de la demostracion
+L 0x8058 espera_en_el_titulo
+C 0x8058 busca quien pulsa: el teclado, el primer mando, o nadie
+C 0x805B con que se juega: 0, teclado; 1 y 2, los mandos; 3, nadie
+C 0x805E ¿nadie?
+C 0x8062 alguien ha pulsado: partida de verdad
+C 0x8063 1, es la demostracion
+L 0x8068 nadie_pulsa
+C 0x8068 unas dos decimas
+C 0x806A espera D veces cien vueltas
+C 0x8070 pasa el tiempo: demostracion
+C 0x8072 1, es la demostracion
+C 0x8077 con que se juega: 0, teclado; 1 y 2, los mandos; 3, nadie
+B 0x807A ===== LA PARTIDA =====
+L 0x807A a_la_demostracion
+C 0x807A apaga la pantalla, carga musica, caracteres y sprites
+C 0x807D pone los sprites de DEMO; en la partida se esconden enseguida
+L 0x8080 otra_vuelta
+C 0x8080 584: las ultimas 16 columnas
+C 0x8083 la primera columna que se ve
+C 0x8086 monta el mapa entero: lo fijo de tablas, lo demas al azar
+C 0x8089 llena las 230 fichas desde las tablas
+C 0x808C pinta los signos fijos de arriba y de abajo, y un cuadro por vuelta
+C 0x8093 hacia donde ha ido el rey: 3, a la derecha; 7, a la izquierda
+C 0x8096 1, es la demostracion
+C 0x8099 la demostracion va sin musica
+C 0x809C musica de la partida
+C 0x809F 13 interrupciones por nota
+C 0x80A1 en bucle
+C 0x80A3 pone la pieza de HL: B, lo que dura una nota; C, 1, en bucle
+C 0x80A6 baja los 32 sprites fuera de la pantalla
+L 0x80A9 turno
+C 0x80A9 con que se juega: 0, teclado; 1 y 2, los mandos; 3, nadie
+C 0x80AC en la demostracion no juega nadie
+C 0x80B0 busca quien pulsa: el teclado, el primer mando, o nadie
+C 0x80B3 con que se juega: 0, teclado; 1 y 2, los mandos; 3, nadie
+L 0x80BA boton_en_el_titulo Tambien vale en mitad de la demostracion
+C 0x80BA pone la musica de salida y espera a que acabe
+C 0x80BF 1, es la demostracion
+C 0x80C2 baja los 32 sprites fuera de la pantalla
+L 0x80C7 cambia_de_tropa
+C 0x80C7 con que se juega: 0, teclado; 1 y 2, los mandos; 3, nadie
+C 0x80D1 a quien se manda: 0, a todos; 1, al rey; 2, a los soldados; 3, a los caballeros
+C 0x80D9 despues de los caballeros, todos
+L 0x80DA guarda_la_tropa
+C 0x80DA a quien se manda: 0, a todos; 1, al rey; 2, a los soldados; 3, a los caballeros
+L 0x80DD reparte_el_turno
+C 0x80DD pinta arriba el rey, el soldado y el caballero, y senala a quien se manda
+C 0x80E0 escribe los enemigos, los nuestros, la columna del rey y su fuerza
+C 0x80E3 a quien se manda: 0, a todos; 1, al rey; 2, a los soldados; 3, a los caballeros
+C 0x80E8 mueve a los cincuenta
+C 0x80ED mueve solo al rey
+C 0x80F2 mueve a los 39 soldados
+C 0x80F7 mueve a los diez caballeros
+L 0x80FD turno_de_todos mueve a los cincuenta
+C 0x80FD del primero que se mueve...
+C 0x8100 del primero que se mueve...
+C 0x8103 del 0 al 49
+C 0x8105 casi sin espera: ya tarda bastante
+C 0x8107 espera D veces cien vueltas
+L 0x810B turno_del_rey mueve solo al rey
+C 0x810B del primero que se mueve...
+C 0x810E del primero que se mueve...
+C 0x8113 mover a uno es rapido: espera mas
+C 0x8115 espera D veces cien vueltas
+L 0x8119 turno_de_los_caballeros mueve a los diez caballeros
+C 0x8119 del primero que se mueve...
+C 0x811C del 40 al 49
+C 0x8123 espera D veces cien vueltas
+L 0x8127 turno_de_los_soldados mueve a los 39 soldados
+C 0x8127 del primero que se mueve...
+C 0x812A del 1 al 39
+C 0x8131 espera D veces cien vueltas
+L 0x8135 mueve_a_los_nuestros
+C 0x8135 del primero que se mueve...
+C 0x8138 del primero que se mueve...
+L 0x813B otro_nuestro
+C 0x813B mueve, o hace pelear, al personaje B
+C 0x8143 la columna del rey
+C 0x8148 L = HL entre D; H, el resto
+C 0x814B el resto: la ultima cifra
+C 0x814C la ultima cifra de la columna del rey
+C 0x814F la primera columna que se ve
+C 0x8154 L = HL entre D; H, el resto
+C 0x8158 las centenas de la primera columna que se ve; nadie lo lee
+C 0x815B el rey
+C 0x815D HL = la ficha del personaje B
+C 0x8163 499: segun la columna del rey se mueven unos enemigos u otros
+C 0x8166 compara HL y DE
+C 0x8169 399
+C 0x816C compara HL y DE
+C 0x816F 299
+C 0x8172 compara HL y DE
+C 0x8175 199
+C 0x8178 compara HL y DE
+C 0x817B 99
+C 0x817E compara HL y DE
+C 0x8181 del primer enemigo que se mueve...
+C 0x8184 del 200 al 229: el castillo
+L 0x818C enemigos_del_tramo_1 Del 500 en adelante
+C 0x818C del primer enemigo que se mueve...
+C 0x818F del 50 al 79
+L 0x8197 enemigos_del_tramo_2 Del 400 al 499
+C 0x8197 del primer enemigo que se mueve...
+C 0x819A del 80 al 109
+L 0x81A2 enemigos_del_tramo_3 Del 300 al 399
+C 0x81A2 del primer enemigo que se mueve...
+C 0x81A5 del 110 al 139
+L 0x81AD enemigos_del_tramo_4 Del 200 al 299
+C 0x81AD del primer enemigo que se mueve...
+C 0x81B0 del 140 al 169
+L 0x81B8 enemigos_del_tramo_5 Del 100 al 199
+C 0x81B8 del primer enemigo que se mueve...
+C 0x81BB del 170 al 199
+L 0x81C3 mueve_a_los_enemigos
+C 0x81C3 del primer enemigo que se mueve...
+C 0x81C6 del primer enemigo que se mueve...
+L 0x81C9 otro_enemigo
+C 0x81C9 mueve al enemigo B segun su clase
+C 0x81D1 hacia donde ha ido el rey: 3, a la derecha; 7, a la izquierda
+C 0x81D4 ¿el rey iba a la derecha?
+C 0x81D6 corre el mapa si el rey se acerca al borde derecho
+C 0x81D9 ¿a la izquierda?
+C 0x81DB corre el mapa si el rey se acerca al borde izquierdo
+C 0x81DE pinta las 16 columnas que se ven
+L 0x81E4 corre_a_la_derecha corre el mapa si el rey se acerca al borde derecho
+C 0x81E4 la primera columna que se ve
+C 0x81E7 ya esta en el extremo
+C 0x81EA compara HL y DE
+C 0x81ED las fichas de los 230 personajes, de ocho bytes; la primera, la del rey
+C 0x81F9 compara HL y DE
+C 0x81FA el rey va por la mitad izquierda
+C 0x81FC la primera columna que se ve
+C 0x8200 la primera columna que se ve
+L 0x8203 no_corre
+L 0x8204 corre_a_la_izquierda corre el mapa si el rey se acerca al borde izquierdo
+C 0x8204 la primera columna que se ve
+C 0x8207 ya esta en el extremo
+C 0x820A compara HL y DE
+C 0x820D las fichas de los 230 personajes, de ocho bytes; la primera, la del rey
+C 0x8219 compara HL y DE
+C 0x821C la primera columna que se ve
+C 0x8220 la primera columna que se ve
+L 0x8223 no_corre_2
+B 0x8224 ===== LA PANTALLA =====
+L 0x8224 carga_los_sprites
+C 0x8227 dibujos de los sprites
+C 0x822D 48 dibujos de 32 bytes
+C 0x8233 colores de los sprites
+C 0x8236 los atributos de los sprites
+L 0x823B otro_sprite
+C 0x823B escondido por abajo
+C 0x8248 cada dibujo son cuatro trozos
+C 0x8258 24 sprites
+L 0x8275 pinta_el_titulo
+C 0x8277 el color de la letra
+C 0x827C el color del fondo
+C 0x8281 el color del borde
+C 0x828A apaga la pantalla
+C 0x8293 el texto, en x=128, y=104
+C 0x8296 donde se escribe en la pantalla: la x
+C 0x8299 en los dibujos de los caracteres, tercio 1
+C 0x829C donde se escribe en la pantalla: la y
+C 0x829F texto del titulo
+C 0x82A2 escribe el texto de DE hasta un FFh
+C 0x82A8 el logotipo de ASCII, dos sprites
+C 0x82AD coloca el sprite A: D, la linea; E, la columna
+C 0x82B5 coloca el sprite A: D, la linea; E, la columna
+C 0x82B8 el de MSX, otros dos
+C 0x82BD coloca el sprite A: D, la linea; E, la columna
+C 0x82C5 coloca el sprite A: D, la linea; E, la columna
+L 0x82C9 enciende enciende la pantalla
+C 0x82C9 con sprites dobles
+L 0x82D1 apaga apaga la pantalla
+L 0x82D9 carga_el_rotulo
+C 0x82D9 dibujos del titulo
+C 0x82DF 120 caracteres
+C 0x82E5 dibujos del titulo
+C 0x82F1 colores del titulo
+C 0x82FD colores del titulo
+C 0x8309 fila 0, columna 0
+C 0x830C 119, uno negro
+C 0x8314 rotulo del titulo
+C 0x831A seis filas
+L 0x83E4 borra_a_espacios Escribe HL espacios. No la llama nadie
+L 0x83EF escribe_el_texto escribe el texto de DE hasta un FFh
+L 0x83F9 pon_el_sprite coloca el sprite A: D, la linea; E, la columna
+L 0x842F rotulo_de_ganar pone los ocho sprites de BRAVO! YOU WIN
+C 0x842F BRAVO!, cuatro sprites
+C 0x8434 coloca el sprite A: D, la linea; E, la columna
+C 0x843C coloca el sprite A: D, la linea; E, la columna
+C 0x8444 coloca el sprite A: D, la linea; E, la columna
+C 0x844C coloca el sprite A: D, la linea; E, la columna
+C 0x844F YOU WIN, otros cuatro
+C 0x8454 coloca el sprite A: D, la linea; E, la columna
+C 0x845C coloca el sprite A: D, la linea; E, la columna
+C 0x8464 coloca el sprite A: D, la linea; E, la columna
+C 0x846C coloca el sprite A: D, la linea; E, la columna
+L 0x8470 rotulo_de_perder pone los siete sprites de WOW!! YOU LOSE
+C 0x8470 WOW!!, tres sprites
+C 0x8475 coloca el sprite A: D, la linea; E, la columna
+C 0x847D coloca el sprite A: D, la linea; E, la columna
+C 0x8485 coloca el sprite A: D, la linea; E, la columna
+C 0x8488 YOU LOSE, cuatro
+C 0x848D coloca el sprite A: D, la linea; E, la columna
+C 0x8495 coloca el sprite A: D, la linea; E, la columna
+C 0x849D coloca el sprite A: D, la linea; E, la columna
+C 0x84A5 coloca el sprite A: D, la linea; E, la columna
+L 0x84A9 marca_la_tropa pinta arriba el rey, el soldado y el caballero, y senala a quien se manda
+C 0x84A9 el rey
+C 0x84AE coloca el sprite A: D, la linea; E, la columna
+C 0x84B1 el soldado
+C 0x84B6 coloca el sprite A: D, la linea; E, la columna
+C 0x84B9 el caballero
+C 0x84BE coloca el sprite A: D, la linea; E, la columna
+C 0x84C1 a quien se manda: 0, a todos; 1, al rey; 2, a los soldados; 3, a los caballeros
+L 0x84C7 otra_figura
+C 0x84D2 blanco: a todos
+C 0x84D8 blanco: a esta
+C 0x84DC negra: no le toca
+L 0x84DE pinta_la_figura
+L 0x84E8 marcadores_fijos pinta los signos fijos de arriba y de abajo, y un cuadro por vuelta
+C 0x84E8 fila 0, columna 2: los enemigos
+C 0x84EC HL: la direccion de la fila H, columna L
+C 0x84F5 el igual
+C 0x84FA columna 9: los nuestros
+C 0x84FE HL: la direccion de la fila H, columna L
+C 0x850C fila 23: la "m" de los metros y la "K" del rey
+C 0x8510 HL: la direccion de la fila H, columna L
+C 0x8520 la vuelta, de 0 a 4
+C 0x8523 un cuadro rojo por cada vuelta
+C 0x8529 HL: la direccion de la fila H, columna L
+L 0x852C otro_cuadro
+L 0x8536 esconde_los_sprites baja los 32 sprites fuera de la pantalla
+L 0x853A esconde_otro
+L 0x8548 sprites_fijos pone los sprites de DEMO; en la partida se esconden enseguida
+C 0x854D coloca el sprite A: D, la linea; E, la columna
+C 0x8555 coloca el sprite A: D, la linea; E, la columna
+C 0x855D coloca el sprite A: D, la linea; E, la columna
+C 0x8565 coloca el sprite A: D, la linea; E, la columna
+C 0x8568 el cartel de DEMO, dos sprites uno encima de otro
+C 0x856D coloca el sprite A: D, la linea; E, la columna
+C 0x8575 coloca el sprite A: D, la linea; E, la columna
+L 0x8579 toca_el_titulo pone la musica del titulo, una vez
+C 0x8579 musica del titulo
+C 0x8580 pone la pieza de HL: B, lo que dura una nota; C, 1, en bucle
+L 0x8584 toca_la_salida pone la musica de salida y espera a que acabe
+C 0x8584 musica de salida
+C 0x858B pone la pieza de HL: B, lo que dura una nota; C, 1, en bucle
+L 0x858E espera_a_la_musica
+C 0x858E la musica: 0, callada; 1, en bucle; 2, una vez
+B 0x8595 ===== COMO ACABA =====
+L 0x8595 mira_si_acaba
+C 0x8595 ¿vive el rey?
+C 0x8597 HL = la ficha del personaje B
+C 0x859D como esta: 0, muerto; 1, anda; de 2 a 10, pelea; de 11 en adelante, se consume
+C 0x85A4 el enemigo 229: ¿vive Ogereth?
+C 0x85A6 HL = la ficha del personaje B
+C 0x85AC como esta: 0, muerto; 1, anda; de 2 a 10, pelea; de 11 en adelante, se consume
+L 0x85B5 has_ganado
+C 0x85B7 HL = la ficha del personaje B
+C 0x85BD su columna
+C 0x85C0 su columna, la parte alta
+C 0x85C3 su fila
+C 0x85C8 el dibujo del rey
+C 0x85CA la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x85CD pinta las 16 columnas que se ven
+C 0x85D0 espera unas cuatro decimas
+C 0x85D3 pone las 6000 casillas a 20h, vacias
+C 0x85D6 1, es la demostracion
+C 0x85DD fila 2, columna 0
+C 0x85E0 borra las filas de la 2 a la 21
+C 0x85E8 baja los 32 sprites fuera de la pantalla
+C 0x85EB enciende la pantalla
+C 0x85EE pone los ocho sprites de BRAVO! YOU WIN
+C 0x85F1 musica de ganar
+C 0x85F4 mas despacio: 18 interrupciones por nota
+C 0x85F8 pone la pieza de HL: B, lo que dura una nota; C, 1, en bucle
+L 0x85FB el_rey_se_centra Anda solo hasta el medio, y luego baja
+C 0x85FD HL = la ficha del personaje B
+C 0x8603 su columna
+C 0x8606 su columna, la parte alta
+C 0x8609 su fila
+L 0x8617 pinta_al_rey
+C 0x8617 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x861A pinta las 16 columnas que se ven
+C 0x861D espera unas cuatro decimas
+C 0x8620 su columna
+C 0x8623 su columna, la parte alta
+C 0x8626 su fila
+C 0x8629 la primera columna que se ve
+C 0x8630 ocho columnas desde el borde: el centro
+C 0x8633 compara HL y DE
+C 0x8638 su columna
+C 0x863B su columna, la parte alta
+C 0x863E deja vacia la casilla de IX
+C 0x8642 su columna
+C 0x8645 su columna, la parte alta
+C 0x8648 Anda solo hasta el medio, y luego baja
+L 0x864B el_rey_a_la_derecha
+C 0x864B su columna
+C 0x864E su columna, la parte alta
+C 0x8651 deja vacia la casilla de IX
+C 0x8655 su columna
+C 0x8658 su columna, la parte alta
+L 0x865D el_rey_baja
+C 0x865D su fila
+C 0x8660 ¿ya esta en la fila de abajo?
+C 0x8664 deja vacia la casilla de IX
+C 0x8668 su fila
+C 0x866B Anda solo hasta el medio, y luego baja
+L 0x866E el_rey_grande
+C 0x866E su columna
+C 0x8671 su columna, la parte alta
+C 0x8674 su fila
+C 0x8679 vacia
+C 0x867B la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x867E pinta las 16 columnas que se ven
+C 0x8684 el rey de 32x32: cuatro posturas
+C 0x8686 colores del rey al ganar
+C 0x8689 tres sprites del mismo sitio, uno por color: A, el dibujo; HL, los colores; DE, donde
+C 0x868C espera unas cuatro decimas
+C 0x868F tres veces
+L 0x8691 el_rey_saluda
+C 0x8693 tres sprites del mismo sitio, uno por color: A, el dibujo; HL, los colores; DE, donde
+C 0x8696 espera unas cuatro decimas
+C 0x869B tres sprites del mismo sitio, uno por color: A, el dibujo; HL, los colores; DE, donde
+C 0x869E espera unas cuatro decimas
+C 0x86A6 tres sprites del mismo sitio, uno por color: A, el dibujo; HL, los colores; DE, donde
+L 0x86A9 acaba_la_musica
+C 0x86A9 espera unas cuatro decimas
+C 0x86AC espera unas cuatro decimas
+C 0x86AF la musica: 0, callada; 1, en bucle; 2, una vez
+C 0x86B5 baja los 32 sprites fuera de la pantalla
+C 0x86B8 la vuelta, de 0 a 4
+C 0x86BC la quinta vuelta se repite
+C 0x86C0 la vuelta, de 0 a 4
+L 0x86C3 vuelta_guardada
+C 0x86C4 a quien se manda: 0, a todos; 1, al rey; 2, a los soldados; 3, a los caballeros
+C 0x86C7 apaga la pantalla
+L 0x86D0 pausa_de_paso espera unas cuatro decimas
+C 0x86D3 espera D veces cien vueltas
+C 0x86D6 espera D veces cien vueltas
+L 0x86DB pinta_la_figura_grande tres sprites del mismo sitio, uno por color: A, el dibujo; HL, los colores; DE, donde
+C 0x86E4 los sprites 24, 25 y 26
+L 0x86E6 otro_color
+C 0x86F9 por cuatro
+C 0x8702 su columna
+C 0x870B el mismo dibujo del color siguiente
+L 0x8717 has_perdido
+C 0x8717 espera unas cuatro decimas
+C 0x871A espera unas cuatro decimas
+C 0x871D espera unas cuatro decimas
+C 0x8720 espera unas cuatro decimas
+C 0x8723 1, es la demostracion
+C 0x8726 en la demostracion, al titulo
+C 0x872A fila 2, columna 0
+C 0x8735 baja los 32 sprites fuera de la pantalla
+C 0x8738 enciende la pantalla
+C 0x873B pone los siete sprites de WOW!! YOU LOSE
+C 0x873E musica de perder
+C 0x8745 pone la pieza de HL: B, lo que dura una nota; C, 1, en bucle
+C 0x8748 trece pasos
+L 0x874D entra_ogereth
+C 0x874D colores de ogereth al perder
+C 0x8751 los pasos, alternos
+L 0x8759 paso_de_ogereth
+C 0x8759 tres sprites del mismo sitio, uno por color: A, el dibujo; HL, los colores; DE, donde
+C 0x875C espera unas cuatro decimas
+C 0x8766 quince carcajadas
+L 0x8768 se_rie
+C 0x876A tres sprites del mismo sitio, uno por color: A, el dibujo; HL, los colores; DE, donde
+C 0x8770 espera D veces cien vueltas
+C 0x8776 tres sprites del mismo sitio, uno por color: A, el dibujo; HL, los colores; DE, donde
+C 0x877C espera D veces cien vueltas
+C 0x8783 quince pasos mas
+L 0x8785 se_va_ogereth
+L 0x878E paso_de_vuelta
+C 0x878E tres sprites del mismo sitio, uno por color: A, el dibujo; HL, los colores; DE, donde
+C 0x8791 espera unas cuatro decimas
+L 0x879B espera_y_al_titulo
+C 0x879B la musica: 0, callada; 1, en bucle; 2, una vez
+L 0x87C9 borra_la_ficha deja vacia la casilla de IX
+C 0x87CD su columna
+C 0x87D0 su columna, la parte alta
+C 0x87D3 su fila
+C 0x87D8 vacia
+C 0x87DA la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+B 0x8800 ===== UN PERSONAJE NUESTRO =====
+L 0x8800 mueve_al_nuestro mueve, o hace pelear, al personaje B
+C 0x8804 HL = la ficha del personaje B
+C 0x880A como esta: 0, muerto; 1, anda; de 2 a 10, pelea; de 11 en adelante, se consume
+C 0x880D ¿vive?
+C 0x8810 los muertos gastan el mismo rato
+C 0x8812 espera D veces cien vueltas
+L 0x8818 vive
+C 0x8818 2 a 10: peleando
+C 0x881C 11 en adelante: consumiendose
+L 0x8824 anda
+C 0x8824 1, es la demostracion
+C 0x8828 Los mandos de la demostracion: el azar
+C 0x882B con que se juega: 0, teclado; 1 y 2, los mandos; 3, nadie
+C 0x8831 hacia donde: 1, arriba; 3, derecha; 5, abajo; 7, izquierda
+L 0x8834 elige_la_casilla
+C 0x8834 su columna
+C 0x8837 su columna, la parte alta
+C 0x883A su fila
+C 0x883D la fila a la que quiere ir
+C 0x8840 la columna a la que quiere ir
+C 0x8845 2, mira a la derecha: vale para el dibujo y suma en el combate
+C 0x8848 su clase
+C 0x884B ¿es el rey?
+C 0x884F hacia donde: 1, arriba; 3, derecha; 5, abajo; 7, izquierda
+C 0x8852 hacia donde ha ido el rey: 3, a la derecha; 7, a la izquierda
+L 0x8855 segun_la_direccion
+C 0x8855 hacia donde: 1, arriba; 3, derecha; 5, abajo; 7, izquierda
+C 0x8858 ¿arriba?
+C 0x885C ¿abajo?
+C 0x8860 ¿a la izquierda?
+C 0x8864 ¿a la derecha?
+L 0x886B arriba
+C 0x886B la fila a la que quiere ir
+C 0x8873 la fila a la que quiere ir
+L 0x8878 abajo
+C 0x8878 la fila a la que quiere ir
+C 0x8880 la fila a la que quiere ir
+L 0x8885 izquierda
+C 0x8885 la columna a la que quiere ir
+C 0x888B compara HL y DE
+C 0x888F la columna a la que quiere ir
+L 0x8894 derecha
+C 0x8894 la columna a la que quiere ir
+C 0x8897 599, la ultima
+C 0x889A compara HL y DE
+C 0x889E la columna a la que quiere ir
+C 0x88A3 2, mira a la derecha: vale para el dibujo y suma en el combate
+L 0x88A8 que_hay_alli
+C 0x88A8 la columna a la que quiere ir
+C 0x88AB la fila a la que quiere ir
+C 0x88AF solo mira
+C 0x88B1 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x88B4 lo que hay en la casilla a la que quiere ir
+C 0x88B8 1, no puede pasar
+C 0x88BB lo que hay en la casilla a la que quiere ir
+C 0x88BE ¿vacia?
+C 0x88C2 no: no pasa
+C 0x88C4 1, no puede pasar
+L 0x88C7 pisa_una_calavera
+C 0x88C7 lo que hay en la casilla a la que quiere ir
+C 0x88CA ¿una calavera?
+C 0x88D1 1, no puede pasar
+C 0x88D4 su columna
+C 0x88D7 su columna, la parte alta
+C 0x88DA su fila
+C 0x88DF vacia
+C 0x88E1 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x88E4 su clase
+C 0x88E7 los soldados la pisan sin mas...
+C 0x88EC ...y la borran
+C 0x88F1 la columna a la que quiere ir
+C 0x88F4 la fila a la que quiere ir
+C 0x88F7 su columna
+C 0x88FA su columna, la parte alta
+C 0x88FD su fila
+C 0x8900 la columna a la que quiere ir
+C 0x8903 la fila a la que quiere ir
+C 0x8907 un esqueleto
+C 0x890B la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x890E cuantos quedan de los nuestros
+C 0x8912 cuantos quedan de los nuestros
+C 0x8915 empieza a consumirse
+L 0x891C hay_un_enemigo
+C 0x891C lo que hay en la casilla a la que quiere ir
+C 0x891F de C0h en adelante, enemigos
+C 0x8925 1, no puede pasar
+C 0x8928 a pelear
+L 0x892C abre_el_rey
+C 0x892C su clase
+C 0x892F solo el rey
+C 0x8933 lo que hay en la casilla a la que quiere ir
+C 0x8936 un arbol o una puerta
+C 0x893E ruido de abrir
+C 0x8941 toca los registros que apunta HL, hasta un FFh; en la demostracion, no
+C 0x8944 los quita al pasar
+C 0x8945 1, no puede pasar
+L 0x8948 rompe_el_caballero
+C 0x8948 su clase
+C 0x894B solo los caballeros
+L 0x8956 es_una_reja
+C 0x8956 lo que hay en la casilla a la que quiere ir
+C 0x8959 ¿una reja?
+C 0x895E la rompe
+C 0x895F 1, no puede pasar
+C 0x8962 ruido de abrir
+C 0x8965 toca los registros que apunta HL, hasta un FFh; en la demostracion, no
+L 0x8968 no_puede
+C 0x8968 1, no puede pasar
+C 0x896F su columna
+C 0x8972 su columna, la parte alta
+C 0x8975 su fila
+C 0x8978 la fila a la que quiere ir
+C 0x897B la columna a la que quiere ir
+L 0x8981 deja_la_casilla
+C 0x8981 su columna
+C 0x8984 su columna, la parte alta
+C 0x8987 su fila
+C 0x898C vacia
+C 0x898E la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x8991 como esta: 0, muerto; 1, anda; de 2 a 10, pelea; de 11 en adelante, se consume
+C 0x8998 la columna a la que quiere ir
+C 0x899B la fila a la que quiere ir
+C 0x899E su columna
+C 0x89A1 su columna, la parte alta
+C 0x89A4 su fila
+L 0x89AA pinta_al_nuestro
+C 0x89AA una postura al azar
+C 0x89AD DE = un numero al azar, menor que DE
+C 0x89B4 su clase
+C 0x89B7 dieciseis caracteres por clase
+C 0x89B9 y ocho mas si mira a la derecha
+C 0x89C1 2, mira a la derecha: vale para el dibujo y suma en el combate
+C 0x89CA desde el del rey
+C 0x89CE la columna a la que quiere ir
+C 0x89D1 la fila a la que quiere ir
+C 0x89D8 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x89DB la columna a la que quiere ir
+C 0x89DE la fila a la que quiere ir
+C 0x89E1 su columna
+C 0x89E4 su columna, la parte alta
+C 0x89E7 su fila
+L 0x89EA acaba_el_personaje
+L 0x89EF direccion_de_la_demo Los mandos de la demostracion: el azar
+C 0x89EF su clase
+C 0x89F6 las tropas: izquierda, dos de cada cinco
+C 0x89F9 DE = un numero al azar, menor que DE
+L 0x8A0B direccion_del_rey_en_la_demo
+C 0x8A0B el rey: izquierda, dos de cada siete
+C 0x8A0E DE = un numero al azar, menor que DE
+L 0x8A20 demo_derecha
+L 0x8A24 demo_arriba
+L 0x8A28 demo_abajo
+L 0x8A2C demo_izquierda
+L 0x8A2E demo_elegida
+C 0x8A2E hacia donde: 1, arriba; 3, derecha; 5, abajo; 7, izquierda
+B 0x8A34 ===== EL COMBATE =====
+L 0x8A34 pelea
+C 0x8A34 un azar de 0 a 1
+C 0x8A37 DE = un numero al azar, menor que DE
+C 0x8A3F la bola de la B, uno de los dos dibujos
+C 0x8A42 su columna
+C 0x8A45 su columna, la parte alta
+C 0x8A48 su fila
+C 0x8A4E la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x8A51 ruido de pelear
+C 0x8A54 toca los registros que apunta HL, hasta un FFh; en la demostracion, no
+C 0x8A57 como esta: 0, muerto; 1, anda; de 2 a 10, pelea; de 11 en adelante, se consume
+C 0x8A5A un paso mas
+C 0x8A5B como esta: 0, muerto; 1, anda; de 2 a 10, pelea; de 11 en adelante, se consume
+C 0x8A5E en el primero busca al rival
+C 0x8A63 y en el noveno se decide
+L 0x8A68 busca_al_rival
+C 0x8A68 desde el 50, los enemigos
+L 0x8A6A otro_rival
+C 0x8A6A HL = la ficha del personaje B
+C 0x8A76 muerto: no
+C 0x8A7A su columna
+C 0x8A7D su columna, la parte alta
+C 0x8A80 su fila
+C 0x8A83 ¿la misma fila?
+C 0x8A87 ¿y la misma columna?
+L 0x8A91 no_es_el_rival
+L 0x8A9A echa_cuentas
+C 0x8A9B con que enemigo pelea
+C 0x8A9E HL = la ficha del personaje B
+C 0x8AA4 el tambien pelea
+C 0x8AA8 como esta: 0, muerto; 1, anda; de 2 a 10, pelea; de 11 en adelante, se consume
+C 0x8AB0 su clase
+C 0x8AB3 ¿un soldado?
+C 0x8AB7 ¿o un soldado de oro?
+L 0x8ABB soldado_contra_guardia
+C 0x8ABB el rival: su clase
+C 0x8ABE ¿contra un guardia?
+C 0x8AC2 ante un soldado, el guardia no vale nada
+L 0x8AC6 suma_los_puntos
+C 0x8AC6 un azar de 0 a 59...
+C 0x8AC9 DE = un numero al azar, menor que DE
+C 0x8ACC 2, mira a la derecha: vale para el dibujo y suma en el combate
+C 0x8ACF ...dos mas si mira a la derecha
+C 0x8AD0 su fuerza
+C 0x8AD3 ...mas su fuerza...
+C 0x8AD4 el rival: su fuerza
+C 0x8AD7 ...menos la del enemigo
+C 0x8ADA nunca menos de cero
+L 0x8ADB solo_el_rey
+C 0x8ADB los puntos del combate: con 30 gana
+C 0x8ADE su clase
+C 0x8AE1 ¿es el rey?
+C 0x8AE5 el rival: su clase
+C 0x8AE8 ¿y el otro, Ogereth?
+C 0x8AEC a Ogereth solo le gana el rey
+C 0x8AED los puntos del combate: con 30 gana
+L 0x8AF0 quien_gana
+C 0x8AF0 los puntos del combate: con 30 gana
+C 0x8AF3 con 30 o mas gana
+C 0x8AF7 vuelve a andar
+C 0x8AFB sus victorias
+C 0x8AFE una victoria mas
+C 0x8AFF sus victorias
+C 0x8B02 su fuerza
+C 0x8B05 y un punto de fuerza
+C 0x8B06 su fuerza
+C 0x8B09 el enemigo, muerto
+C 0x8B0D cuantos quedan de los enemigos
+C 0x8B11 cuantos quedan de los enemigos
+C 0x8B14 su clase
+C 0x8B17 ¿un caballero?
+C 0x8B1B sus victorias
+C 0x8B22 su fuerza
+C 0x8B25 en su cuarta victoria, un punto de propina
+C 0x8B26 su fuerza
+L 0x8B29 era_un_guardaespaldas
+C 0x8B29 el rival: su clase
+C 0x8B2C los que salen con el encerrado no cuentan
+C 0x8B30 cuantos quedan de los enemigos
+C 0x8B34 cuantos quedan de los enemigos
+L 0x8B37 era_el_encerrado
+C 0x8B37 el rival: su clase
+C 0x8B3A ¿el encerrado?
+C 0x8B3E con que enemigo pelea
+L 0x8B44 otro_de_la_emboscada Al caer el, caen los cuatro que han salido con el
+C 0x8B46 HL = la ficha del personaje B
+C 0x8B52 ¿vivo?
+C 0x8B5A vacia
+C 0x8B5E la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+L 0x8B61 siguiente_de_la_emboscada
+L 0x8B67 pierde
+C 0x8B67 muerto
+C 0x8B6B el enemigo sigue
+C 0x8B6F cuantos quedan de los nuestros
+C 0x8B73 cuantos quedan de los nuestros
+L 0x8B76 asciende
+C 0x8B76 su columna
+C 0x8B79 su columna, la parte alta
+C 0x8B7C su fila
+C 0x8B81 el estallido
+C 0x8B83 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x8B86 sus victorias
+C 0x8B89 con tres victorias...
+C 0x8B8D su clase
+C 0x8B90 ...un soldado...
+C 0x8B94 ...pasa a ser de oro...
+C 0x8B98 sus victorias
+C 0x8B9C su fuerza
+C 0x8B9F ...con ocho puntos mas
+C 0x8BA1 su fuerza
+L 0x8BA4 asciende_el_caballero
+C 0x8BA4 sus victorias
+C 0x8BA7 con cuatro...
+C 0x8BAB su clase
+C 0x8BAE ...un caballero...
+C 0x8BB2 ...pasa a ser de oro...
+C 0x8BB6 ...y empieza ya en siete victorias
+C 0x8BBA su fuerza
+C 0x8BBD ...con ocho puntos mas
+C 0x8BBF su fuerza
+L 0x8BC2 ya_no_crece
+C 0x8BC2 sus victorias
+C 0x8BC5 desde la undecima victoria...
+C 0x8BC9 su fuerza
+C 0x8BCC ...le quita el punto que le ha dado
+C 0x8BCD su fuerza
+L 0x8BD0 escribe_las_fuerzas
+C 0x8BD0 la suya, en la columna 23
+C 0x8BD7 su fuerza
+C 0x8BDA por diez
+C 0x8BDC HL = DE por B
+C 0x8BE1 escribe DE en tres cifras, en la fila H y la columna L
+C 0x8BE4 la del enemigo, en la 27
+C 0x8BEB el rival: su fuerza
+C 0x8BF0 HL = DE por B
+C 0x8BF5 escribe DE en tres cifras, en la fila H y la columna L
+C 0x8BF8 fila 23, columna 22
+C 0x8BFB como esta: 0, muerto; 1, anda; de 2 a 10, pelea; de 11 en adelante, se consume
+C 0x8BFF un rombo: gana
+C 0x8C03 un aspa: pierde
+L 0x8C05 signo_del_otro
+C 0x8C08 fila 23, columna 26
+C 0x8C0B como esta: 0, muerto; 1, anda; de 2 a 10, pelea; de 11 en adelante, se consume
+C 0x8C0F al otro, al reves
+L 0x8C15 pinta_el_signo
+L 0x8C18 acaba_el_combate
+L 0x8C1B se_consume
+C 0x8C1B ruido de caer
+C 0x8C1E toca los registros que apunta HL, hasta un FFh; en la demostracion, no
+C 0x8C21 su columna
+C 0x8C24 su columna, la parte alta
+C 0x8C27 su fila
+C 0x8C2A sus victorias
+C 0x8C2D dos esqueletos, alternos
+L 0x8C35 otro_paso_del_esqueleto
+C 0x8C37 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x8C3A sus victorias
+C 0x8C3E sus victorias
+C 0x8C41 veintisiete pasos
+C 0x8C46 vacia
+C 0x8C48 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x8C4B muerto del todo
+B 0x8C52 ===== UN ENEMIGO =====
+L 0x8C52 mueve_al_enemigo mueve al enemigo B segun su clase
+C 0x8C57 a que enemigo le toca
+C 0x8C5A HL = la ficha del personaje B
+C 0x8C60 como esta: 0, muerto; 1, anda; de 2 a 10, pelea; de 11 en adelante, se consume
+C 0x8C63 solo los que andan; los muertos, los que pelean y los escondidos, no
+C 0x8C69 espera D veces cien vueltas
+L 0x8C6F situa_al_rey
+C 0x8C6F su columna
+C 0x8C72 su columna, la parte alta
+C 0x8C75 su fila
+C 0x8C78 la columna a la que quiere ir
+C 0x8C7B la fila a la que quiere ir
+C 0x8C7E el rey
+C 0x8C80 HL = la ficha del personaje B
+C 0x8C8C sin rey, se queda
+C 0x8C90 la columna a la que quiere ir
+L 0x8CA1 en_que_fila
+C 0x8CA1 a que lado tiene a quien persigue: 0, en la misma columna; 1, a la derecha; 2, a la izquierda
+C 0x8CA4 su fila
+L 0x8CB3 segun_la_clase
+C 0x8CB3 lo mismo, en filas: 1, mas abajo; 2, mas arriba
+C 0x8CBA DE = un numero al azar, menor que DE
+C 0x8CBE el azar del enemigo, de 0 a 7
+C 0x8CC1 su clase
+C 0x8CC4 Ogereth: al azar
+C 0x8CC6 Una casilla cualquiera
+C 0x8CC9 persigue al rey
+C 0x8CCB Hacia el rey, o hacia su jefe
+C 0x8CCE sigue a su jefe
+C 0x8CD0 Van en grupos de cinco: el jefe es el primero
+C 0x8CD3 va y viene
+C 0x8CD5 Va y viene segun la ultima cifra de la columna del rey
+C 0x8CD8 al azar
+C 0x8CDA Una casilla cualquiera
+C 0x8CDD medio azar
+C 0x8CE2 el encerrado: emboscada
+C 0x8CE4 El encerrado no se mueve; cuando el rey llega a su columna, salen sus cuatro
+C 0x8CE7 persigue al rey
+C 0x8CE9 Hacia el rey, o hacia su jefe
+L 0x8CEC acaba_el_enemigo
+L 0x8CF1 al_azar Una casilla cualquiera
+C 0x8CF1 el azar del enemigo, de 0 a 7
+C 0x8CF4 un 3: a la derecha
+C 0x8CF8 su columna
+C 0x8CFB su columna, la parte alta
+C 0x8D01 compara HL y DE
+C 0x8D04 la columna a la que quiere ir
+C 0x8D08 la columna a la que quiere ir
+L 0x8D0E azar_izquierda
+C 0x8D0E el azar del enemigo, de 0 a 7
+C 0x8D11 un 4: a la izquierda
+C 0x8D15 su columna
+C 0x8D18 su columna, la parte alta
+C 0x8D1E compara HL y DE
+C 0x8D21 la columna a la que quiere ir
+C 0x8D25 la columna a la que quiere ir
+L 0x8D2B azar_abajo
+C 0x8D2B el azar del enemigo, de 0 a 7
+C 0x8D2E 0 o 1: abajo
+C 0x8D32 la fila a la que quiere ir
+C 0x8D39 la fila a la que quiere ir
+C 0x8D3D la fila a la que quiere ir
+L 0x8D43 azar_arriba
+C 0x8D43 el azar del enemigo, de 0 a 7
+C 0x8D46 6 o 7: arriba; con un 5 se queda
+C 0x8D4A la fila a la que quiere ir
+C 0x8D51 la fila a la que quiere ir
+C 0x8D55 la fila a la que quiere ir
+L 0x8D58 azar_quieto
+L 0x8D5B persigue Hacia el rey, o hacia su jefe
+C 0x8D5B a que lado tiene a quien persigue: 0, en la misma columna; 1, a la derecha; 2, a la izquierda
+C 0x8D5E ¿lo tiene a la izquierda?
+C 0x8D62 la columna a la que quiere ir
+C 0x8D68 compara HL y DE
+C 0x8D6B la columna a la que quiere ir
+C 0x8D6F la columna a la que quiere ir
+L 0x8D75 persigue_abajo
+C 0x8D75 lo mismo, en filas: 1, mas abajo; 2, mas arriba
+C 0x8D78 ¿mas abajo?
+C 0x8D7C el azar del enemigo, de 0 a 7
+C 0x8D7F o porque si, dos de cada ocho
+L 0x8D83 baja
+C 0x8D83 la fila a la que quiere ir
+C 0x8D8B la fila a la que quiere ir
+L 0x8D91 persigue_arriba
+C 0x8D91 lo mismo, en filas: 1, mas abajo; 2, mas arriba
+C 0x8D94 ¿mas arriba?
+C 0x8D98 el azar del enemigo, de 0 a 7
+C 0x8D9B o porque si
+L 0x8D9F sube
+C 0x8D9F la fila a la que quiere ir
+C 0x8DA7 la fila a la que quiere ir
+L 0x8DAD persigue_derecha
+C 0x8DAD a que lado tiene a quien persigue: 0, en la misma columna; 1, a la derecha; 2, a la izquierda
+C 0x8DB0 ¿a la derecha?
+C 0x8DB4 la columna a la que quiere ir
+C 0x8DBA compara HL y DE
+C 0x8DBE la columna a la que quiere ir
+L 0x8DC1 persigue_quieto
+L 0x8DC4 sigue_al_jefe Van en grupos de cinco: el jefe es el primero
+C 0x8DC4 a que enemigo le toca
+C 0x8DCC L = HL entre D; H, el resto
+C 0x8DCF su numero menos el resto: el del jefe
+C 0x8DD1 HL = la ficha del personaje B
+C 0x8DD7 el otro: como esta: 0, muerto; 1, anda; de 2 a 10, pelea; de 11 en adelante, se consume
+C 0x8DDA jefe muerto: a por el rey
+C 0x8DDE el otro: su columna
+C 0x8DE1 el otro: su columna, la parte alta
+C 0x8DE4 el otro: su fila
+C 0x8DE7 su columna
+C 0x8DEA su columna, la parte alta
+C 0x8DED su fila
+L 0x8DFD fila_del_jefe
+C 0x8DFD a que lado tiene a quien persigue: 0, en la misma columna; 1, a la derecha; 2, a la izquierda
+L 0x8E0C apunta_la_fila
+C 0x8E0C lo mismo, en filas: 1, mas abajo; 2, mas arriba
+L 0x8E0F medio_azar
+C 0x8E0F el azar del enemigo, de 0 a 7
+C 0x8E12 la mitad de las veces, al azar
+C 0x8E14 Una casilla cualquiera
+C 0x8E17 Hacia el rey, o hacia su jefe
+L 0x8E1A vigila Va y viene segun la ultima cifra de la columna del rey
+C 0x8E1A la ultima cifra de la columna del rey
+C 0x8E1D de 0 a 4...
+C 0x8E21 su columna
+C 0x8E24 su columna, la parte alta
+C 0x8E2A compara HL y DE
+C 0x8E2D ...a la derecha
+C 0x8E2E la columna a la que quiere ir
+L 0x8E34 vigila_izquierda
+C 0x8E34 la ultima cifra de la columna del rey
+C 0x8E37 de 7 a 9...
+C 0x8E3B su columna
+C 0x8E3E su columna, la parte alta
+C 0x8E44 compara HL y DE
+C 0x8E47 ...a la izquierda
+C 0x8E48 la columna a la que quiere ir
+L 0x8E4E vigila_persigue
+C 0x8E4E Hacia el rey, o hacia su jefe
+L 0x8E51 guardia
+C 0x8E51 un azar de 0 a 1
+C 0x8E54 DE = un numero al azar, menor que DE
+C 0x8E58 mitad persigue, mitad azar
+C 0x8E5D Una casilla cualquiera
+L 0x8E60 emboscada El encerrado no se mueve; cuando el rey llega a su columna, salen sus cuatro
+C 0x8E62 HL = la ficha del personaje B
+C 0x8E68 su columna
+C 0x8E6B su columna, la parte alta
+C 0x8E6E el otro: su columna
+C 0x8E71 el otro: su columna, la parte alta
+C 0x8E74 compara HL y DE
+C 0x8E78 a que enemigo le toca
+L 0x8E7E despierta_a_otro
+C 0x8E81 HL = la ficha del personaje B
+C 0x8E87 el otro: como esta: 0, muerto; 1, anda; de 2 a 10, pelea; de 11 en adelante, se consume
+C 0x8E8E el otro: como esta: 0, muerto; 1, anda; de 2 a 10, pelea; de 11 en adelante, se consume
+L 0x8E92 siguiente_escondido
+L 0x8E98 anda_el_enemigo
+C 0x8E98 la columna a la que quiere ir
+C 0x8E9B la fila a la que quiere ir
+C 0x8EA1 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x8EA4 solo pisa casillas vacias: nunca ataca
+C 0x8EA8 su columna
+C 0x8EAB su columna, la parte alta
+C 0x8EAE su fila
+C 0x8EB1 la columna a la que quiere ir
+C 0x8EB4 la fila a la que quiere ir
+L 0x8EB7 pinta_al_enemigo
+C 0x8EB7 su columna
+C 0x8EBA su columna, la parte alta
+C 0x8EBD su fila
+C 0x8EC2 vacia
+C 0x8EC4 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x8EC7 un azar de 0 a 1
+C 0x8ECA DE = un numero al azar, menor que DE
+C 0x8ED2 desde el de Ogereth
+C 0x8ED5 su clase
+C 0x8ED8 ocho caracteres por clase
+C 0x8EE0 la columna a la que quiere ir
+C 0x8EE3 la fila a la que quiere ir
+C 0x8EE6 su columna
+C 0x8EE9 su columna, la parte alta
+C 0x8EEC su fila
+C 0x8EF3 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+B 0x8EF9 ===== LOS MARCADORES =====
+L 0x8EF9 casilla_de_la_pantalla HL: la direccion de la fila H, columna L
+C 0x8EFD H y D, juntos, tres sitios a la derecha: la fila por 32
+C 0x8F0A mas la columna
+C 0x8F0C la tabla de nombres
+L 0x8F13 escribe_un_numero escribe DE en tres cifras, en la fila H y la columna L
+C 0x8F13 HL: la direccion de la fila H, columna L
+C 0x8F16 parte DE en tres cifras, sin ceros delante
+C 0x8F19 las tres cifras del numero que se escribe
+L 0x8F1E otra_cifra
+L 0x8F27 saca_las_cifras parte DE en tres cifras, sin ceros delante
+C 0x8F2A las tres cifras del numero que se escribe
+C 0x8F2F las centenas
+C 0x8F31 L = HL entre D; H, el resto
+C 0x8F35 el caracter del 0
+C 0x8F37 la primera cifra
+C 0x8F3D las decenas
+C 0x8F3F L = HL entre D; H, el resto
+C 0x8F45 la segunda
+C 0x8F49 las unidades
+C 0x8F4B la tercera
+C 0x8F4E la primera cifra
+C 0x8F55 un blanco
+C 0x8F59 la segunda
+C 0x8F60 la segunda
+L 0x8F64 cifras_hechas
+L 0x8F68 marcadores escribe los enemigos, los nuestros, la columna del rey y su fuerza
+C 0x8F68 cuantos quedan de los enemigos
+C 0x8F72 escribe DE en tres cifras, en la fila H y la columna L
+C 0x8F75 cuantos quedan de los nuestros
+C 0x8F7F escribe DE en tres cifras, en la fila H y la columna L
+C 0x8F82 las fichas de los 230 personajes, de ocho bytes; la primera, la del rey
+C 0x8F8A escribe DE en tres cifras, en la fila H y la columna L
+C 0x8F8D la fuerza del rey
+C 0x8F93 por diez
+C 0x8F95 HL = DE por B
+C 0x8F9D escribe DE en tres cifras, en la fila H y la columna L
+L 0x8FA1 toca_un_ruido toca los registros que apunta HL, hasta un FFh; en la demostracion, no
+C 0x8FA5 1, es la demostracion
+L 0x8FAB otro_registro
+B 0x9000 ===== LA MUSICA Y LOS CARACTERES =====
+L 0x9000 engancha_la_musica pone la musica en la interrupcion, callada
+C 0x9003 el gancho de la interrupcion
+C 0x9006 un CALL
+C 0x900D la musica: cuantas interrupciones lleva la nota
+C 0x9010 la musica: 0, callada; 1, en bucle; 2, una vez
+C 0x9013 musica de la partida
+C 0x9016 la musica: por que nota va
+L 0x901A carga_los_caracteres carga los 256 caracteres y sus colores, en los tres tercios
+C 0x901A dibujos de los caracteres
+C 0x9026 dibujos de los caracteres
+C 0x9032 dibujos de los caracteres
+C 0x903E colores de los caracteres
+C 0x904A colores de los caracteres
+C 0x9056 colores de los caracteres
+C 0x9062 fila 0, columna 0
+C 0x9065 todo, del color del marco
+L 0x906E monta_el_mapa monta el mapa entero: lo fijo de tablas, lo demas al azar
+C 0x906E pone las 6000 casillas a 20h, vacias
+C 0x9071 50 calaveras por vuelta, desde la segunda, en cualquier sitio
+C 0x9074 40 matas violeta entre las columnas 300 y 399
+C 0x9077 40 rocas entre las columnas 300 y 399
+C 0x907A 80 ladrillos entre las columnas 200 y 299
+C 0x907D 40 cactus entre las columnas 100 y 199
+C 0x9080 otros 40 cactus en el mismo tramo
+C 0x9083 20 lomas entre las columnas 76 y 99, delante del castillo
+C 0x9086 20 matas verdes entre las columnas 500 y 589
+C 0x9089 10 matas claras en el mismo tramo
+C 0x908C 20 arboles de 2x2 entre las columnas 410 y 483
+C 0x908F pone los cerros, unos abajo y otros arriba, por todo el mapa
+C 0x9092 llena de ladrillo las columnas de 0 a 69 y vacia los pasillos
+C 0x9095 cinco carceles, cada cien columnas, con cinco soldados dentro
+C 0x9098 cinco barreras de arriba abajo, en las columnas 99, 199, 299, 399 y 499
+L 0x909C toca_la_pieza pone la pieza de HL: B, lo que dura una nota; C, 1, en bucle
+C 0x909C la musica: donde empieza la pieza
+C 0x909F la musica: por que nota va
+C 0x90A3 la musica: 0, callada; 1, en bucle; 2, una vez
+C 0x90A7 la musica: cuantas interrupciones dura una nota
+C 0x90AA que voces suenan, y cual lleva ruido
+C 0x90AC solo las voces A y B
+C 0x90B1 volumen de la voz A
+C 0x90B8 volumen de la voz B
+L 0x90C0 cada_interrupcion La musica
+C 0x90C0 la musica: 0, callada; 1, en bucle; 2, una vez
+C 0x90C3 callada
+C 0x90C5 la musica: cuantas interrupciones lleva la nota
+C 0x90C9 la musica: cuantas interrupciones dura una nota
+C 0x90CC la musica: cuantas interrupciones dura una nota
+L 0x90D0 guarda_la_cuenta
+C 0x90D0 la musica: cuantas interrupciones lleva la nota
+C 0x90D3 aun dura la nota
+C 0x90D4 la musica: por que nota va
+C 0x90D8 ¿se acaba?
+C 0x90DC la musica: 0, callada; 1, en bucle; 2, una vez
+C 0x90DF ¿en bucle?
+C 0x90E4 la musica: 0, callada; 1, en bucle; 2, una vez
+C 0x90E7 volumen de la voz A
+C 0x90E9 calla
+C 0x90EE volumen de la voz B
+L 0x90F6 desde_el_principio
+C 0x90F6 la musica: donde empieza la pieza
+L 0x90F9 otra_nota Cuatro bytes: el tono de las dos voces
+C 0x90F9 tono de la voz A, parte gruesa
+C 0x9100 tono de la voz A, parte fina
+C 0x9107 tono de la voz B, parte gruesa
+C 0x910E tono de la voz B, parte fina
+C 0x9115 la musica: por que nota va
+C 0x9118 volumen de la voz A
+C 0x911A a todo volumen
+C 0x911F volumen de la voz B
+C 0x9128 que voces suenan, y cual lleva ruido
+B 0x93B6 ===== LAS CUENTAS =====
+L 0x93B6 multiplica HL = DE por B
+C 0x93B8 en los dibujos de los caracteres, tercio 1
+L 0x93BB otro_bit
+L 0x93C0 dobla
+L 0x93C7 multiplicado
+L 0x93CA divide L = HL entre D; H, el resto
+L 0x93D1 otro_paso_de_dividir
+C 0x93D7 un uno en el cociente
+L 0x93D8 no_cabe
+L 0x93DE azar DE = un numero al azar, menor que DE
+C 0x93E3 la semilla del azar
+C 0x93E7 el contador de instrucciones de la CPU
+C 0x93EE la semilla del azar
+C 0x93F9 la semilla del azar
+C 0x9401 DE = el resto de HL entre DE
+L 0x940B resto DE = el resto de HL entre DE
+L 0x9413 otro_bit_del_resto
+C 0x9419 salta al 09h de dentro del CP: ADD HL,BC, que repone
+C 0x941C se come el ADD HL,BC
+L 0x9424 ficha_de HL = la ficha del personaje B
+C 0x9425 las fichas de los 230 personajes, de ocho bytes; la primera, la del rey
+C 0x942B por ocho
+L 0x9431 casilla_del_mapa la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x9436 600 casillas por fila
+C 0x9439 HL = DE por B
+C 0x943F el mapa: 10 filas de 600 casillas
+L 0x944B escribe_la_casilla
+L 0x944D casilla_hecha
+L 0x9451 pinta_el_mapa pinta las 16 columnas que se ven
+C 0x9455 el mapa: 10 filas de 600 casillas
+C 0x9458 fila 2, columna 0
+C 0x945B 16 columnas
+L 0x945D otra_columna
+C 0x9460 la primera columna que se ve
+C 0x9467 10 filas
+L 0x9469 otra_casilla
+C 0x946B lo que hay en el mapa
+C 0x9470 cuatro caracteres seguidos por casilla
+C 0x9489 dos filas de la pantalla mas abajo
+C 0x9490 la fila siguiente del mapa
+L 0x94A7 espera espera D veces cien vueltas
+L 0x94A9 otra_centena
+L 0x94AC otra_vuelta_de_espera
+C 0x94AC cien vueltas
+C 0x94B1 tantas centenas como diga D
+B 0x94B7 ===== SE MONTA LA GUERRA =====
+L 0x94B7 monta_las_fichas llena las 230 fichas desde las tablas
+C 0x94B7 cincuenta
+C 0x94B9 cuantos quedan de los nuestros
+C 0x94BC ciento ochenta
+C 0x94BE cuantos quedan de los enemigos
+C 0x94C2 a quien se manda: 0, a todos; 1, al rey; 2, a los soldados; 3, a los caballeros
+C 0x94C5 230
+C 0x94C9 donde empiezan columnas
+L 0x94CC otra_columna_de_ficha
+C 0x94CC HL = la ficha del personaje B
+C 0x94DF donde empiezan filas
+L 0x94E2 otra_fila_de_ficha
+C 0x94E2 HL = la ficha del personaje B
+C 0x94F3 clases
+L 0x94F6 otra_clase_de_ficha
+C 0x94F6 HL = la ficha del personaje B
+C 0x9504 los nuestros
+L 0x9508 otra_fuerza_nuestra
+C 0x9508 HL = la ficha del personaje B
+C 0x9512 fuerzas nuestras
+C 0x951B anda
+C 0x951E ninguna victoria
+C 0x9524 los enemigos
+L 0x9528 otra_fuerza_enemiga
+C 0x9528 HL = la ficha del personaje B
+C 0x9532 el encerrado va rodeado
+C 0x9534 pone cuatro ladrillos alrededor del encerrado y despeja las esquinas
+C 0x9538 fuerzas enemigas
+C 0x953E la vuelta, de 0 a 4
+C 0x9541 un punto mas en cada vuelta
+C 0x954A esconde al personaje: sale con el encerrado
+L 0x9555 escondido esconde al personaje: sale con el encerrado
+L 0x9558 rodea_al_encerrado pone cuatro ladrillos alrededor del encerrado y despeja las esquinas
+C 0x955C HL = la ficha del personaje B
+C 0x9567 ladrillo
+C 0x956C la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x9571 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x9576 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x957B la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x9581 cerca de los bordes no hay sitio
+C 0x958C vacia
+C 0x958E la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x9592 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x9596 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x959D la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x95A1 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x95A5 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+L 0x95A8 rodeado
+L 0x95AD vacia_el_mapa pone las 6000 casillas a 20h, vacias
+C 0x95AD el mapa: 10 filas de 600 casillas
+L 0x95B3 otra_vacia
+C 0x95B3 el mapa: 10 filas de 600 casillas
+L 0x95BC siembra_calaveras 50 calaveras por vuelta, desde la segunda, en cualquier sitio
+C 0x95BC la vuelta, de 0 a 4
+C 0x95BF en la primera no hay
+C 0x95C6 HL = DE por B
+L 0x95CB otra_calavera
+C 0x95CC la fila
+C 0x95CF DE = un numero al azar, menor que DE
+C 0x95D3 la columna, de 0 a 589
+C 0x95D6 DE = un numero al azar, menor que DE
+C 0x95DC una calavera
+C 0x95DE la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+L 0x95E8 siembra_flores 40 matas violeta entre las columnas 300 y 399
+L 0x95EA otra_flor
+C 0x95EB un azar de 0 a 9
+C 0x95EE DE = un numero al azar, menor que DE
+C 0x95F2 un azar de 0 a 99
+C 0x95F5 DE = un numero al azar, menor que DE
+C 0x95F8 en los dibujos de los caracteres, tercio 1
+C 0x95FE una mata violeta
+C 0x9600 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+L 0x9608 siembra_rocas 40 rocas entre las columnas 300 y 399
+L 0x960A otra_roca
+C 0x960B un azar de 0 a 9
+C 0x960E DE = un numero al azar, menor que DE
+C 0x9612 un azar de 0 a 99
+C 0x9615 DE = un numero al azar, menor que DE
+C 0x9618 en los dibujos de los caracteres, tercio 1
+C 0x961E una roca
+C 0x9620 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+L 0x9628 siembra_ladrillos 80 ladrillos entre las columnas 200 y 299
+L 0x962A otro_ladrillo
+C 0x962B un azar de 0 a 9
+C 0x962E DE = un numero al azar, menor que DE
+C 0x9632 un azar de 0 a 99
+C 0x9635 DE = un numero al azar, menor que DE
+C 0x9638 en los dibujos de los caracteres, tercio 1
+C 0x963E ladrillo
+C 0x9640 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+L 0x9648 siembra_cactus_1 40 cactus entre las columnas 100 y 199
+L 0x964A otro_cactus_1
+C 0x964B un azar de 0 a 9
+C 0x964E DE = un numero al azar, menor que DE
+C 0x9652 un azar de 0 a 99
+C 0x9655 DE = un numero al azar, menor que DE
+C 0x9658 en los dibujos de los caracteres, tercio 1
+C 0x965E un cactus
+C 0x9660 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+L 0x9668 siembra_cactus_2 otros 40 cactus en el mismo tramo
+L 0x966A otro_cactus_2
+C 0x966B un azar de 0 a 9
+C 0x966E DE = un numero al azar, menor que DE
+C 0x9672 un azar de 0 a 99
+C 0x9675 DE = un numero al azar, menor que DE
+C 0x9678 en los dibujos de los caracteres, tercio 1
+C 0x967E un cactus claro
+C 0x9680 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+L 0x9688 siembra_lomas 20 lomas entre las columnas 76 y 99, delante del castillo
+L 0x968A otra_loma
+C 0x968B un azar de 0 a 9
+C 0x968E DE = un numero al azar, menor que DE
+C 0x9692 un azar de 0 a 23
+C 0x9695 DE = un numero al azar, menor que DE
+C 0x9698 en los dibujos de los caracteres, tercio 1
+C 0x969E una loma
+C 0x96A0 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+L 0x96A8 siembra_matas_1 20 matas verdes entre las columnas 500 y 589
+L 0x96AA otra_mata_1
+C 0x96AB un azar de 0 a 9
+C 0x96AE DE = un numero al azar, menor que DE
+C 0x96B2 un azar de 0 a 89
+C 0x96B5 DE = un numero al azar, menor que DE
+C 0x96B8 en los dibujos de los caracteres, tercio 1
+C 0x96BE una mata
+C 0x96C0 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+L 0x96C8 siembra_matas_2 10 matas claras en el mismo tramo
+L 0x96CA otra_mata_2
+C 0x96CB un azar de 0 a 9
+C 0x96CE DE = un numero al azar, menor que DE
+C 0x96D2 un azar de 0 a 89
+C 0x96D5 DE = un numero al azar, menor que DE
+C 0x96D8 en los dibujos de los caracteres, tercio 1
+C 0x96DC una mata clara
+C 0x96DE la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+L 0x96E6 planta_arboles 20 arboles de 2x2 entre las columnas 410 y 483
+L 0x96E8 otro_arbol
+C 0x96E9 en filas pares
+C 0x96EC DE = un numero al azar, menor que DE
+C 0x96F2 un azar de 0 a 24
+C 0x96F5 DE = un numero al azar, menor que DE
+C 0x96FA y de tres en tres columnas
+C 0x9702 sus cuatro casillas
+C 0x9704 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x9708 arriba a la derecha
+C 0x970A la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x970E abajo a la derecha
+C 0x9710 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x9714 abajo a la izquierda
+C 0x9716 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+L 0x971E levanta_cerros pone los cerros, unos abajo y otros arriba, por todo el mapa
+C 0x9720 desde la columna 117
+L 0x9723 otro_cerro_de_abajo
+C 0x9724 rombo de abajo
+L 0x972A otra_fila_del_cerro
+L 0x972D otra_casilla_del_cerro
+C 0x972D la casilla del dibujo
+C 0x9731 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x9735 la columna siguiente
+C 0x973B la fila siguiente
+C 0x9749 cada 40...
+C 0x974E ...o 60 columnas, alternas
+L 0x9751 siguiente_cerro
+L 0x9754 cerros_de_arriba
+C 0x9756 desde la 122
+L 0x9759 otro_cerro_de_arriba
+C 0x975A rombo de arriba
+L 0x9760 fila_del_cerro_de_arriba
+L 0x9763 casilla_del_cerro_de_arriba
+C 0x9763 la casilla del dibujo
+C 0x9767 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x976B la columna siguiente
+C 0x9771 la fila siguiente
+C 0x9778 cada 50
+L 0x97D1 levanta_el_castillo llena de ladrillo las columnas de 0 a 69 y vacia los pasillos
+C 0x97D1 70 columnas
+C 0x97D3 en los dibujos de los caracteres, tercio 1
+L 0x97D6 columna_del_castillo
+L 0x97DA ladrillo_del_castillo
+C 0x97DC ladrillo
+C 0x97DE la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x97E9 pasillos del castillo
+L 0x97EC abre_los_pasillos
+C 0x97F8 vacia
+C 0x97FA la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+L 0x9A30 levanta_las_carceles cinco carceles, cada cien columnas, con cinco soldados dentro
+C 0x9A32 la 102
+L 0x9A35 otra_carcel
+C 0x9A36 carcel
+L 0x9A3C fila_de_la_carcel
+L 0x9A3F casilla_de_la_carcel
+C 0x9A3F la casilla del dibujo
+C 0x9A43 la casilla HL, B: con C=0 escribe A en ella, y si no la lee
+C 0x9A47 la columna siguiente
+C 0x9A4D la fila siguiente
+L 0x9A79 cierra_los_tramos cinco barreras de arriba abajo, en las columnas 99, 199, 299, 399 y 499
+C 0x9A79 menos uno
+L 0x9A7E fila_de_las_barreras
+L 0x9A82 otra_barrera
+C 0x9A89 una barrera
+C 0x9A8B la casilla HL, B: con C=0 escribe A en ella, y si no la lee
